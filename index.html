@@ -2,7 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lift">
 <meta name="theme-color" content="#090b07">
 <title>Lift – Gym Tracker</title>
 <meta name="claude:search" content="Eine dunkle Gym-Tracker-App mit Neon-Lime-Akzenten im Handy-Format. Man wählt einen Trainingssplit, bekommt das nächste Training und passende Übungen vorgeschlagen und trägt Sätze mit Gewicht und Wiederholungen ein. Dazu gibt es eine Übungsbibliothek mit Muskelgrafiken und eine Fortschrittsansicht mit Kalender, Volumen und Bestleistungen.">
@@ -35,7 +42,7 @@ svg{display:block}
   body{display:grid;place-items:center;padding:28px;background:radial-gradient(60% 60% at 50% 30%,#141a0c,#050604)}
   .phone{height:880px;min-height:0;width:410px;border-radius:52px;border:10px solid #14170f;box-shadow:0 0 0 1px #2a2f22,0 40px 120px rgba(140,190,30,.25)}
 }
-.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px 18px 130px;scrollbar-width:none}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(18px + env(safe-area-inset-top)) 18px calc(130px + env(safe-area-inset-bottom));scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 
 /* header */
@@ -113,13 +120,13 @@ svg{display:block}
 .splitcard .chev svg{width:18px}
 
 /* nav */
-.nav{position:absolute;left:16px;right:16px;bottom:18px;height:70px;border-radius:26px;display:flex;align-items:center;justify-content:space-around;
+.nav{position:absolute;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));height:70px;border-radius:26px;display:flex;align-items:center;justify-content:space-around;
   background:rgba(20,24,14,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:20}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--dim);padding:8px 14px;border-radius:18px}
 .nav button svg{width:22px;height:22px}
 .nav button.on{color:#fff;background:rgba(200,245,59,.22)}
 .nav button.on svg{color:var(--p3)}
-.live{position:absolute;left:16px;right:16px;bottom:98px;z-index:19;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;
+.live{position:absolute;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:19;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;
   background:linear-gradient(135deg,#8fc21b,#c8f53b);box-shadow:0 10px 30px rgba(140,190,30,.5);font-weight:700;font-size:14px}
 .live .pulse{width:9px;height:9px;border-radius:50%;background:#fff;animation:pl 1.4s infinite}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
@@ -178,7 +185,7 @@ svg{display:block}
 tr.ok .ck{background:var(--p1);color:#fff;border-color:transparent}
 tr.ok .num{background:rgba(200,245,59,.14);border-color:rgba(200,245,59,.3)}
 .addset{width:100%;height:40px;border-radius:12px;margin-top:4px;color:var(--p3);font-weight:700;font-size:13.5px;background:rgba(200,245,59,.08);border:1px dashed rgba(200,245,59,.35)}
-.restbar{position:absolute;left:16px;right:16px;bottom:20px;z-index:45;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;
+.restbar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;
   background:rgba(20,24,14,.92);backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .restbar .ring{width:44px;height:44px}
 .restbar b{font-size:22px;font-variant-numeric:tabular-nums}
@@ -189,7 +196,7 @@ tr.ok .num{background:rgba(200,245,59,.14);border-color:rgba(200,245,59,.3)}
 /* sheet */
 .scrim{position:absolute;inset:0;z-index:60;background:rgba(3,4,2,.6);backdrop-filter:blur(4px);animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:61;max-height:88%;overflow-y:auto;border-radius:30px 30px 0 0;padding:10px 18px 30px;
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:61;max-height:88%;overflow-y:auto;border-radius:30px 30px 0 0;padding:10px 18px calc(30px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,#151a0e,#0c0f08);border-top:1px solid var(--line2);animation:up .25s ease;scrollbar-width:none}
 .sheet::-webkit-scrollbar{display:none}
 .noanim,.noanim~.sheet{animation:none!important}
