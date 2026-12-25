@@ -20,5 +20,5 @@ Alles steckt in einer einzigen Datei: `index.html` (HTML, CSS und JavaScript, oh
 python3 -m http.server 5173
 ```
 
-Daten werden im `localStorage` des Browsers gespeichert. Beim ersten Start werden Demo-Daten geladen;
-unter *Progress → Daten zurücksetzen* lassen sie sich neu laden.
+Daten werden im `localStorage` des Browsers gespeichert. Die App startet leer; unter
+*Progress → Alle Daten löschen* lässt sich alles wieder auf 0 setzen.
